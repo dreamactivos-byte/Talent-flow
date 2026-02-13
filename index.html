@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>ATS Crechy</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TalentFlow ATS - Sistema de Recrutamento</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="mobile-logo">
+            <i class="fas fa-layer-group"></i>
+            <span>TalentFlow</span>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMobileSearch()">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Search Overlay -->
+    <div class="mobile-search-overlay" id="mobileSearch">
+        <div class="mobile-search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Buscar..." id="mobileSearchInput">
+            <button onclick="toggleMobileSearch()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <span class="logo-text">TalentFlow</span>
+                <button class="sidebar-close" onclick="toggleSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-section">
+                    <span class="nav-label">Principal</span>
+                    <a href="#" class="nav-item active" data-page="dashboard" onclick="handleNavClick(this, 'dashboard')">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="jobs" onclick="handleNavClick(this, 'jobs')">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Vagas</span>
+                        <span class="badge">12</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="candidates" onclick="handleNavClick(this, 'candidates')">
+                        <i class="fas fa-users"></i>
+                        <span>Candidatos</span>
+                        <span class="badge new">48</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <span class="nav-label">Processo</span>
+                    <a href="#" class="nav-item" data-page="pipeline" onclick="handleNavClick(this, 'pipeline')">
+                        <i class="fas fa-stream"></i>
+                        <span>Pipeline</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="interviews" onclick="handleNavClick(this, 'interviews')">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Entrevistas</span>
+                        <span class="badge">5</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="analytics" onclick="handleNavClick(this, 'analytics')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <span class="nav-label">Configurações</span>
+                    <a href="#" class="nav-item" data-page="team" onclick="handleNavClick(this, 'team')">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Equipe</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="settings" onclick="handleNavClick(this, 'settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="user-profile">
+                <img src="https://i.pravatar.cc/150?img=11" alt="User" class="user-avatar">
+                <div class="user-info">
+                    <span class="user-name">Ana Silva</span>
+                    <span class="user-role">Tech Recruiter</span>
+                </div>
+                <button class="btn-icon" onclick="toggleUserMenu()">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#"><i class="fas fa-user"></i> Perfil</a>
+                    <a href="#"><i class="fas fa-cog"></i> Configurações</a>
+                    <hr>
+                    <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Sair</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Desktop Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar candidatos, vagas ou habilidades..." id="desktopSearchInput">
+                    <button class="btn-filter" onclick="toggleFilterMenu()">
+                        <i class="fas fa-sliders-h"></i>
+                    </button>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="btn-icon notification-btn" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h4>Notificações</h4>
+                            <button onclick="markAllRead()">Marcar todas como lidas</button>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <div class="notification-icon"><i class="fas fa-user-plus"></i></div>
+                                <div class="notification-content">
+                                    <p>Novo candidato para Desenvolvedor Frontend</p>
+                                    <span>Há 5 minutos</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon"><i class="fas fa-calendar"></i></div>
+                                <div class="notification-content">
+                                    <p>Entrevista em 30 minutos</p>
+                                    <span>Há 15 minutos</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon"><i class="fas fa-check"></i></div>
+                                <div class="notification-content">
+                                    <p>Vaga publicada com sucesso</p>
+                                    <span>Há 2 horas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-icon" onclick="showMessages()">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    
+                    <button class="btn-primary" onclick="openModal('new-job')">
+                        <i class="fas fa-plus"></i>
+                        <span class="btn-text-desktop">Nova Vaga</span>
+                        <span class="btn-text-mobile">Nova</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Filter Menu -->
+            <div class="filter-menu" id="filterMenu">
+                <div class="filter-header">
+                    <h4>Filtros Avançados</h4>
+                    <button onclick="toggleFilterMenu()"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="filter-body">
+                    <div class="filter-group">
+                        <label>Status</label>
+                        <select id="filterStatus">
+                            <option value="">Todos</option>
+                            <option value="new">Novo</option>
+                            <option value="screening">Triagem</option>
+                            <option value="interview">Entrevista</option>
+                            <option value="offer">Oferta</option>
+                            <option value="hired">Contratado</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Vaga</label>
+                        <select id="filterJob">
+                            <option value="">Todas</option>
+                            <option value="frontend">Desenvolvedor Frontend</option>
+                            <option value="backend">Desenvolvedor Backend</option>
+                            <option value="designer">Product Designer</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Data</label>
+                        <input type="date" id="filterDate">
+                    </div>
+                </div>
+                <div class="filter-footer">
+                    <button class="btn-secondary" onclick="clearFilters()">Limpar</button>
+                    <button class="btn-primary" onclick="applyFilters()">Aplicar</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="content-wrapper" id="dashboard-page">
+                <div class="page-header">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Bem-vindo de volta, Ana! Você tem 5 entrevistas hoje.</p>
+                    </div>
+                    <div class="date-picker">
+                        <button class="btn-secondary" onclick="toggleDatePicker()">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Últimos 30 dias</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="date-dropdown" id="dateDropdown">
+                            <button onclick="selectDateRange('7')">Últimos 7 dias</button>
+                            <button onclick="selectDateRange('30')">Últimos 30 dias</button>
+                            <button onclick="selectDateRange('90')">Últimos 90 dias</button>
+                            <button onclick="selectDateRange('365')">Este ano</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="showStatDetail('candidates')">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" data-target="1284">0</span>
+                            <span class="stat-label">Total de Candidatos</span>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 12.5%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card" onclick="showStatDetail('hired')">
+                        <div class="stat-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" data-target="48">0</span>
+                            <span class="stat-label">Contratações</span>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 8.2%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card" onclick="showStatDetail('interview')">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" data-target="23">0</span>
+                            <span class="stat-label">Em Entrevista</span>
+                            <span class="stat-change negative">
+                                <i class="fas fa-arrow-down"></i> 2.4%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card" onclick="showStatDetail('time')">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">5.2 dias</span>
+                            <span class="stat-label">Tempo Médio</span>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-down"></i> 1.8 dias
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="dashboard-grid">
+                    <!-- Pipeline Section -->
+                    <div class="card pipeline-card">
+                        <div class="card-header">
+                            <h3>Pipeline de Candidatos</h3>
+                            <button class="btn-text" onclick="viewFullPipeline()">Ver todos</button>
+                        </div>
+                        <div class="pipeline-container">
+                            <div class="pipeline-stage" onclick="filterByStage('new')">
+                                <div class="stage-header">
+                                    <span class="stage-name">Novo</span>
+                                    <span class="stage-count">124</span>
+                                </div>
+                                <div class="stage-bar">
+                                    <div class="stage-fill" style="width: 100%; background: #3b82f6;"></div>
+                                </div>
+                            </div>
+                            <div class="pipeline-stage" onclick="filterByStage('screening')">
+                                <div class="stage-header">
+                                    <span class="stage-name">Triagem</span>
+                                    <span class="stage-count">86</span>
+                                </div>
+                                <div class="stage-bar">
+                                    <div class="stage-fill" style="width: 69%; background: #8b5cf6;"></div>
+                                </div>
+                            </div>
+                            <div class="pipeline-stage" onclick="filterByStage('interview')">
+                                <div class="stage-header">
+                                    <span class="stage-name">Entrevista</span>
+                                    <span class="stage-count">42</span>
+                                </div>
+                                <div class="stage-bar">
+                                    <div class="stage-fill" style="width: 34%; background: #f59e0b;"></div>
+                                </div>
+                            </div>
+                            <div class="pipeline-stage" onclick="filterByStage('offer')">
+                                <div class="stage-header">
+                                    <span class="stage-name">Oferta</span>
+                                    <span class="stage-count">18</span>
+                                </div>
+                                <div class="stage-bar">
+                                    <div class="stage-fill" style="width: 15%; background: #10b981;"></div>
+                                </div>
+                            </div>
+                            <div class="pipeline-stage" onclick="filterByStage('hired')">
+                                <div class="stage-header">
+                                    <span class="stage-name">Contratado</span>
+                                    <span class="stage-count">12</span>
+                                </div>
+                                <div class="stage-bar">
+                                    <div class="stage-fill" style="width: 10%; background: #059669;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="card activity-card">
+                        <div class="card-header">
+                            <h3>Atividade Recente</h3>
+                            <button class="btn-text" onclick="viewAllActivity()">Ver histórico</button>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item" onclick="viewActivityDetail(1)">
+                                <div class="activity-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Carlos Mendes</strong> aplicou para <strong>Desenvolvedor Frontend</strong></p>
+                                    <span class="activity-time">Há 5 minutos</span>
+                                </div>
+                                <button class="btn-ghost">Ver</button>
+                            </div>
+                            <div class="activity-item" onclick="viewActivityDetail(2)">
+                                <div class="activity-icon interview">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p>Entrevista agendada com <strong>Mariana Costa</strong></p>
+                                    <span class="activity-time">Há 32 minutos</span>
+                                </div>
+                                <button class="btn-ghost">Detalhes</button>
+                            </div>
+                            <div class="activity-item" onclick="viewActivityDetail(3)">
+                                <div class="activity-icon offer">
+                                    <i class="fas fa-envelope-open-text"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p>Oferta enviada para <strong>Pedro Almeida</strong></p>
+                                    <span class="activity-time">Há 2 horas</span>
+                                </div>
+                                <button class="btn-ghost">Status</button>
+                            </div>
+                            <div class="activity-item" onclick="viewActivityDetail(4)">
+                                <div class="activity-icon hired">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Juliana Santos</strong> aceitou a oferta</p>
+                                    <span class="activity-time">Há 4 horas</span>
+                                </div>
+                                <button class="btn-ghost">Perfil</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidates Table -->
+                <div class="card table-card">
+                    <div class="card-header">
+                        <h3>Candidatos Recentes</h3>
+                        <div class="table-actions">
+                            <button class="btn-secondary" onclick="toggleFilterMenu()">
+                                <i class="fas fa-filter"></i>
+                                <span class="btn-text-desktop">Filtrar</span>
+                            </button>
+                            <button class="btn-secondary" onclick="exportData()">
+                                <i class="fas fa-download"></i>
+                                <span class="btn-text-desktop">Exportar</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="candidatesTable">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <input type="checkbox" class="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                                    </th>
+                                    <th onclick="sortTable(1)">Candidato <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable(2)">Vaga <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable(3)">Status <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable(4)">Etapa <i class="fas fa-sort"></i></th>
+                                    <th>Avaliação</th>
+                                    <th onclick="sortTable(6)">Data <i class="fas fa-sort"></i></th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="checkbox" class="checkbox row-checkbox"></td>
+                                    <td>
+                                        <div class="candidate-info">
+                                            <img src="https://i.pravatar.cc/150?img=12" alt="Candidate">
+                                            <div>
+                                                <span class="candidate-name">Ricardo Oliveira</span>
+                                                <span class="candidate-email">ricardo@email.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Desenvolvedor Full Stack</td>
+                                    <td><span class="status-badge active">Ativo</span></td>
+                                    <td>Entrevista Técnica</td>
+                                    <td>
+                                        <div class="rating" onclick="openRatingModal(this)">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                    </td>
+                                    <td>09 Fev, 2025</td>
+                                    <td>
+                                        <button class="btn-icon-table" onclick="viewCandidate(1)" title="Visualizar"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon-table" onclick="editCandidate(1)" title="Editar"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon-table" onclick="showCandidateMenu(1, this)" title="Mais"><i class="fas fa-ellipsis-v"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" class="checkbox row-checkbox"></td>
+                                    <td>
+                                        <div class="candidate-info">
+                                            <img src="https://i.pravatar.cc/150?img=5" alt="Candidate">
+                                            <div>
+                                                <span class="candidate-name">Fernanda Lima</span>
+                                                <span class="candidate-email">fernanda@email.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Product Designer</td>
+                                    <td><span class="status-badge new">Novo</span></td>
+                                    <td>Triagem</td>
+                                    <td>
+                                        <div class="rating" onclick="openRatingModal(this)">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </td>
+                                    <td>08 Fev, 2025</td>
+                                    <td>
+                                        <button class="btn-icon-table" onclick="viewCandidate(2)" title="Visualizar"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon-table" onclick="editCandidate(2)" title="Editar"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon-table" onclick="showCandidateMenu(2, this)" title="Mais"><i class="fas fa-ellipsis-v"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" class="checkbox row-checkbox"></td>
+                                    <td>
+                                        <div class="candidate-info">
+                                            <img src="https://i.pravatar.cc/150?img=3" alt="Candidate">
+                                            <div>
+                                                <span class="candidate-name">Gabriel Souza</span>
+                                                <span class="candidate-email">gabriel@email.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>DevOps Engineer</td>
+                                    <td><span class="status-badge pending">Pendente</span></td>
+                                    <td>Análise de CV</td>
+                                    <td>
+                                        <div class="rating" onclick="openRatingModal(this)">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </td>
+                                    <td>07 Fev, 2025</td>
+                                    <td>
+                                        <button class="btn-icon-table" onclick="viewCandidate(3)" title="Visualizar"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon-table" onclick="editCandidate(3)" title="Editar"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon-table" onclick="showCandidateMenu(3, this)" title="Mais"><i class="fas fa-ellipsis-v"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" class="checkbox row-checkbox"></td>
+                                    <td>
+                                        <div class="candidate-info">
+                                            <img src="https://i.pravatar.cc/150?img=9" alt="Candidate">
+                                            <div>
+                                                <span class="candidate-name">Amanda Rocha</span>
+                                                <span class="candidate-email">amanda@email.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>UX Researcher</td>
+                                    <td><span class="status-badge hired">Contratado</span></td>
+                                    <td>Finalizado</td>
+                                    <td>
+                                        <div class="rating" onclick="openRatingModal(this)">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </td>
+                                    <td>05 Fev, 2025</td>
+                                    <td>
+                                        <button class="btn-icon-table" onclick="viewCandidate(4)" title="Visualizar"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon-table" onclick="editCandidate(4)" title="Editar"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon-table" onclick="showCandidateMenu(4, this)" title="Mais"><i class="fas fa-ellipsis-v"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span id="showingText">Mostrando 1-4 de 124 candidatos</span>
+                        <div class="pagination">
+                            <button class="btn-page" onclick="changePage('prev')" id="btnPrev"><i class="fas fa-chevron-left"></i></button>
+                            <button class="btn-page active" onclick="goToPage(1)">1</button>
+                            <button class="btn-page" onclick="goToPage(2)">2</button>
+                            <button class="btn-page" onclick="goToPage(3)">3</button>
+                            <span>...</span>
+                            <button class="btn-page" onclick="goToPage(12)">12</button>
+                            <button class="btn-page" onclick="changePage('next')" id="btnNext"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jobs Page -->
+            <div class="content-wrapper hidden" id="jobs-page">
+                <div class="page-header">
+                    <div>
+                        <h1>Vagas Abertas</h1>
+                        <p>Gerencie todas as posições abertas da empresa</p>
+                    </div>
+                    <button class="btn-primary" onclick="openModal('new-job')">
+                        <i class="fas fa-plus"></i>
+                        Nova Vaga
+                    </button>
+                </div>
+                
+                <div class="jobs-grid" id="jobsGrid">
+                    <div class="job-card" onclick="viewJobDetail(1)">
+                        <div class="job-header">
+                            <div class="job-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="job-actions">
+                                <button class="btn-icon" onclick="event.stopPropagation(); toggleJobMenu(1, this)">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <h3>Desenvolvedor Full Stack</h3>
+                        <p class="job-location"><i class="fas fa-map-marker-alt"></i> São Paulo, SP (Remoto)</p>
+                        <div class="job-stats">
+                            <div class="job-stat">
+                                <span class="stat-number">45</span>
+                                <span class="stat-label">Candidatos</span>
+                            </div>
+                            <div class="job-stat">
+                                <span class="stat-number">3</span>
+                                <span class="stat-label">Em entrevista</span>
+                            </div>
+                        </div>
+                        <div class="job-footer">
+                            <span class="job-type">CLT</span>
+                            <span class="job-date">Publicado há 2 dias</span>
+                        </div>
+                    </div>
+
+                    <div class="job-card" onclick="viewJobDetail(2)">
+                        <div class="job-header">
+                            <div class="job-icon design">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <div class="job-actions">
+                                <button class="btn-icon" onclick="event.stopPropagation(); toggleJobMenu(2, this)">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <h3>Product Designer</h3>
+                        <p class="job-location"><i class="fas fa-map-marker-alt"></i> Rio de Janeiro, RJ</p>
+                        <div class="job-stats">
+                            <div class="job-stat">
+                                <span class="stat-number">28</span>
+                                <span class="stat-label">Candidatos</span>
+                            </div>
+                            <div class="job-stat">
+                                <span class="stat-number">5</span>
+                                <span class="stat-label">Em entrevista</span>
+                            </div>
+                        </div>
+                        <div class="job-footer">
+                            <span class="job-type">PJ</span>
+                            <span class="job-date">Publicado há 5 dias</span>
+                        </div>
+                    </div>
+
+                    <div class="job-card" onclick="viewJobDetail(3)">
+                        <div class="job-header">
+                            <div class="job-icon marketing">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <div class="job-actions">
+                                <button class="btn-icon" onclick="event.stopPropagation(); toggleJobMenu(3, this)">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <h3>Growth Marketing Manager</h3>
+                        <p class="job-location"><i class="fas fa-map-marker-alt"></i> Remoto</p>
+                        <div class="job-stats">
+                            <div class="job-stat">
+                                <span class="stat-number">62</span>
+                                <span class="stat-label">Candidatos</span>
+                            </div>
+                            <div class="job-stat">
+                                <span class="stat-number">8</span>
+                                <span class="stat-label">Em entrevista</span>
+                            </div>
+                        </div>
+                        <div class="job-footer">
+                            <span class="job-type">CLT</span>
+                            <span class="job-date">Publicado há 1 semana</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Candidates Page -->
+            <div class="content-wrapper hidden" id="candidates-page">
+                <div class="page-header">
+                    <div>
+                        <h1>Candidatos</h1>
+                        <p>Gerencie todos os candidatos do sistema</p>
+                    </div>
+                    <button class="btn-primary" onclick="openModal('new-candidate')">
+                        <i class="fas fa-plus"></i>
+                        Adicionar Candidato
+                    </button>
+                </div>
+                <div class="empty-state">
+                    <i class="fas fa-users"></i>
+                    <h3>Lista de Candidatos</h3>
+                    <p>Selecione uma vaga ou use a busca para encontrar candidatos</p>
+                </div>
+            </div>
+
+            <!-- Other Pages Placeholder -->
+            <div class="content-wrapper hidden" id="pipeline-page">
+                <div class="page-header"><h1>Pipeline</h1></div>
+                <div class="pipeline-view">
+                    <div class="pipeline-column">
+                        <h4>Novo <span class="count">124</span></h4>
+                        <div class="pipeline-cards"></div>
+                    </div>
+                    <div class="pipeline-column">
+                        <h4>Triagem <span class="count">86</span></h4>
+                        <div class="pipeline-cards"></div>
+                    </div>
+                    <div class="pipeline-column">
+                        <h4>Entrevista <span class="count">42</span></h4>
+                        <div class="pipeline-cards"></div>
+                    </div>
+                    <div class="pipeline-column">
+                        <h4>Oferta <span class="count">18</span></h4>
+                        <div class="pipeline-cards"></div>
+                    </div>
+                    <div class="pipeline-column">
+                        <h4>Contratado <span class="count">12</span></h4>
+                        <div class="pipeline-cards"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-wrapper hidden" id="interviews-page">
+                <div class="page-header"><h1>Entrevistas</h1></div>
+                <div class="calendar-view">
+                    <div class="calendar-header">
+                        <button class="btn-secondary"><i class="fas fa-chevron-left"></i></button>
+                        <h3>Fevereiro 2025</h3>
+                        <button class="btn-secondary"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid">
+                        <!-- Calendar days will be generated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-wrapper hidden" id="analytics-page">
+                <div class="page-header"><h1>Analytics</h1></div>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h4>Fontes de Candidatos</h4>
+                        <div class="chart-placeholder">
+                            <div class="pie-chart"></div>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Tempo Médio por Etapa</h4>
+                        <div class="chart-placeholder bar-chart"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-wrapper hidden" id="team-page">
+                <div class="page-header"><h1>Equipe</h1></div>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Team">
+                        <h4>Ana Silva</h4>
+                        <p>Tech Recruiter</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-wrapper hidden" id="settings-page">
+                <div class="page-header"><h1>Configurações</h1></div>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <span>Notificações por Email</span>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span>Modo Escuro</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="darkModeToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Nova Vaga -->
+    <div class="modal" id="jobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nova Vaga</h2>
+                <button class="btn-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="jobForm">
+                    <div class="form-group">
+                        <label>Título da Vaga *</label>
+                        <input type="text" id="jobTitle" placeholder="Ex: Desenvolvedor Frontend" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Departamento *</label>
+                            <select id="jobDept" required>
+                                <option value="">Selecione</option>
+                                <option>Tecnologia</option>
+                                <option>Design</option>
+                                <option>Marketing</option>
+                                <option>Vendas</option>
+                                <option>RH</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Localização *</label>
+                            <input type="text" id="jobLocation" placeholder="Ex: São Paulo, SP" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tipo de Contrato *</label>
+                            <select id="jobType" required>
+                                <option value="">Selecione</option>
+                                <option>CLT</option>
+                                <option>PJ</option>
+                                <option>Estágio</option>
+                                <option>Freelancer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Salário</label>
+                            <input type="text" id="jobSalary" placeholder="Ex: R$ 8.000 - R$ 12.000">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição *</label>
+                        <textarea id="jobDescription" rows="4" placeholder="Descreva as responsabilidades e requisitos..." required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button class="btn-primary" onclick="saveJob()">Publicar Vaga</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div class="context-menu" id="contextMenu">
+        <a href="#" onclick="contextAction('view')"><i class="fas fa-eye"></i> Visualizar</a>
+        <a href="#" onclick="contextAction('edit')"><i class="fas fa-edit"></i> Editar</a>
+        <a href="#" onclick="contextAction('move')"><i class="fas fa-arrow-right"></i> Mover etapa</a>
+        <hr>
+        <a href="#" onclick="contextAction('delete')" class="danger"><i class="fas fa-trash"></i> Excluir</a>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
